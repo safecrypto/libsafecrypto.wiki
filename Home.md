@@ -1,5 +1,4 @@
-![alt text][logo]
-[logo]: http://www.safecrypto.eu/wp-content/uploads/2016/08/SAFEcrypto_WP_Header-340x150-300x133.png
+![alt text](http://www.safecrypto.eu/wp-content/uploads/2016/08/SAFEcrypto_WP_Header-340x150-300x133.png)
 
 # SAFEcrypto: Secure Architectures of Future Emerging Cryptography
 
