@@ -62,3 +62,19 @@ GNU Libtool is used to provide a consistent, portable interface for using _libsa
 The SAFEcrypto project builds the library using GNU Libtool and places it in the _/libs_ directory at the root level. A single file is visible in this directory called _libsafecrypto.la_ which is simply a libtool script that indicates library filenames, locations and dependencies. A hidden folder is used to store the library files themselves (i.e. _/libs/.libs_) as both a static archive (_libsafecrypto.a_) and a shared library (_libsafecrypto.so.x.x.x_) with associated symbolic links.
 
 When the user issues a command to install the library (e.g. _make install_), it is the contents of the _/libs_ folder that are installed as per the system environment. Once installed libsafecrypto can be used in the same manner as any other system installed libraries. 
+
+## Source Code Distributable
+
+The deliverable package is essentially the same package stored in the version control repository with various scripts present to negate the need for installed Autotools packages.
+
+A gzipped tarball is created by Autotools for distribution and placed in the root directory of the project. This archived file is named _safecrypto-x.x-x.tar.gz_, using the version number to uniquely identify the library.
+
+---
+
+**NOTE: The deliverable package is a source code package, the user must build the libraries and all associated executables.**
+
+The typical process for building the libraries is as follows:
+
+	./configure [OPTIONS]
+	make
+	sudo make install
