@@ -1,0 +1,35 @@
+h1. Software Releases
+
+The following table contains details of current and planned releases of _libsafecrypto_:
+
+|_.Version       |_.Date      |_.Changes       |Source Package |
+|^.0.0.4           |^.24th Feb 2017  |1. Supports BLISS, RLWE Encryption, Ring-TESLA and Whole KEM.
+64-bit only. | |
+|^.0.1.7           |^.13th Mar 2017  |1. Fix for 32-bit builds (x87 disabled, AES VIA support disabled). 
+2. Added missing LICENSE file.
+3. MP poly arithmetic added but excluded from source package.   | |
+|^.0.2.0         |^.TBC |1. DLP IBE, DLP Signature, "Whole is Less ..." KEM/Signature, Dilithium Signature, Kyber KEM/Encryption support.
+                       2. Switch from _Semantic Versioning 2.0.0_ to _major.minor[.build[.revision]]_ 
+                       3. API - change for safecrypto_create(), flags argument is now an array of 32-bit unsigned integers
+                       rather than a single word.
+                       4. API - change for safecrypto_public_encrypt() and safecrypto_private_decrypt() where padding argument
+                       has been removed - padding is expected to be performed at the application level.
+                       5. API - introduction of IBE specific functions. 
+                       6. PRNG is now a standalone Autotools project within the SAFEcrypto library - required for
+                       its release as an open source project related to academic papers from CSIT. 
+                       7. Build options introduced to enable/disable schemes from the built library and control the
+                       inclusion of various components in the compiled library, e.g. support KeyGen and Sign, do not support Verify. 
+                       8. Introduction of various multiple-precision math functions, can use GMP (LGPL)  or native option (functional but still requires optimisation).
+                       9. Added support for runtime NTT lookup table generation on the heap during initialisation, allows hardcoded
+                       tables to be excluded.
+                       10. XOF interface added and SHAKE128 is now used in many places as a random oracle instead of a Hash/CSPRNG combo as it tends to be faster. A parallelised XOF option using cSHAKE is planned to be included in future. 
+                       11. Arbitrary precision floats (using GMP/MPFR or native solution), GCC IEEE754 or long double are all to be provided as options for Gaussian sampler precision.
+                       12. AVX2 intrinsics added for NTT, modular reduction, etc.
+                       13. Baremetal build support (library tested on STM32 ARM M4 with ChibiOS).
+                         | |
+|^.1.0.0           |^.FUTURE  |1. New Hope, ThreeBears, BCNS, various NTRU support. 
+                       2. Provide AKE support as additional C files or within library itself (currently demonstrated in a test file).
+                       3. ARM optimisations.
+                       4. Expose hash, XOF, CSPRNG and AES interfaces through the API.
+                            | |
+
