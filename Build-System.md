@@ -3,51 +3,19 @@
 The principal directory structure of the repository and deliverable package are identical and are as follows:
 
 * docs - All documentation relating to the SAFEcrypto software library
-* examples - Example applications demonstrating the library's capabilities
+* bindings - Wrappers interfacing to a number of programming languages
 * src - All software code relating to the library itself
   - schemes      - LBC cryptographic schemes
-  - utils        - Common shared mathemtical and cryptographic functions
-  - test         - Unit Tests
+  - utils        - Common shared mathematical and cryptographic functions
+  - unit         - Unit Tests
 * test - Test software
   - functional   - Functional Tests
   - kat          - Known Answer Tests
-Makefile.am
-README
-aminclude.am
-coding_style.sh
-configure.ac
-
-![Alt text](http://g.gravizo.com/g?
-  digraph G {
-    aize ="4,4";
-    libsafecrypto [shape=box];
-    libsafecrypto -> docs [weight=8];
-    libsafecrypto -> libs [weight=8];
-    libsafecrypto -> bindings [weight=8];
-    bindings -> csharp;
-    bindings -> helloworld;
-    bindings -> python;
-    bindings -> c++;
-    libsafecrypto -> src [weight=8];
-    src -> schemes;
-    schemes -> ake;
-    schemes -> enc;
-    schemes -> ibe;
-    schemes -> sig;
-    src -> unit;
-    src -> utils;
-    utils -> arith;
-    utils -> crypto;
-    utils -> entropy;
-    utils -> sampling;
-    utils -> third_party;
-    utils -> threading;
-    libsafecrypto -> include [weight=8];
-    libsafecrypto -> test [weight=8];
-    test -> func;
-    test -> kat;
-  }
-)
+* Makefile.am
+* README
+* aminclude.am
+* coding_style.sh
+* configure.ac
 
 ## Autotools
 
