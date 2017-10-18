@@ -1,3 +1,5 @@
+## Autotools
+
 Autotools is used as the build system to create distributable packages and for users to create the libsafecrypto library, example executables and run automated tests. **Build systems must have pkg-config, autoconf, autoconf-archive, automake, libtool, doxygen and texlive installed.**
 
 The build system can build the design documentation (coding rules and SAD) and package it into the distributable using an optional configure switch if the Doxygen tool is present.
@@ -32,3 +34,12 @@ Feature | Description
 --enable-x86-simd | Enable all compile time switches, instruction set detection and preprocessor<br>macros for Intel SIMD instructions, **default:yes**
 --enable-arm-neon | Enable all compile time switches, instruction set detection and preprocessor<br>macros for ARM NEON instructions, **default: yes**
 -without-tests | Do not build tests, **default: yes**
+
+
+## Compiled Library
+
+GNU Libtool is used to provide a consistent, portable interface for using _libsafecrypto_ as both a static and a shared library. It removes the necessity to handle different C compilers, library functions and other low level differences between build environments by abstracting the library creation process.
+
+The SAFEcrypto project builds the library using GNU Libtool and places it in the _/libs_ directory at the root level. A single file is visible in this directory called _libsafecrypto.la_ which is simply a libtool script that indicates library filenames, locations and dependencies. A hidden folder is used to store the library files themselves (i.e. _/libs/.libs_) as both a static archive (_libsafecrypto.a_) and a shared library (_libsafecrypto.so.x.x.x_) with associated symbolic links.
+
+When the user issues a command to install the library (e.g. _make install_), it is the contents of the _/libs_ folder that are installed as per the system environment. Once installed libsafecrypto can be used in the same manner as any other system installed libraries. 
