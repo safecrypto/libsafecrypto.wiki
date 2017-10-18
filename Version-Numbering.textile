@@ -1,0 +1,30 @@
+h1. Version Numbering
+
+h2. Software Version
+
+The version number of the library is provided by the _safecrypto<notextile>_</notextile>get<notextile>_</notextile>version()_ API function and is represented by a 32-bit unsigned integer using the _major.minor[.build[.revision]]_ format. The four fields of this version numbering format are represented by 8-bit values.
+
+The version number will be modified using the following rules:
+
+1. The major version will be incremented when incompatible API changes are made.
+2. The minor version number will be incremented when functionality is added in a backwards compatible manner.
+3. The build version number will be incremented as development progresses and indicates that the source code has changed. When development reaches a mature level this number will be reset to 0 and the major and/or minor version numbers will be incremented. This will typically indicate a release build.
+4. The revision version number will be incremented when backwards compatible bug fixes are made to previously released builds. It will be maintained at 0 at all other times.
+The _safecrypto<notextile>_</notextile>get<notextile>_</notextile>version<notextile>_</notextile>string()_ function is used to retrieve a C string containing the version number and build date/time in a human readable form.
+
+*Examples:*
+
+* Version 0.3.0 is released, development continues on new features until we reach a milestone at version 0.3.23. At this point we update the version numbers and release version 0.4.0.
+* A bug is reported in version 0.3.0. We check out and create a branch at version 0.3.0, fix the bug and release version 0.3.0.1.
+
+
+h2. Interface Version
+
+In addition an interface version number will be maintained as per linux library conventions (i.e. _c:r:a_, current, revision, age). The first release of the library will use the interface version 1:0:0.
+
+The mechanism used to update the _c:r:a_ variables is defined below:
+
+# If the interface is unchanged, but the implementation has changed or been fixed, then increment _r_.
+# Otherwise, increment _c_ and zero _r_.
+## If the interface has grown (that is, the new library is compatible with old code), increment _a_.
+## If the interface has changed in an incompatible way (that is, functions have changed or been removed), then zero _a_.
