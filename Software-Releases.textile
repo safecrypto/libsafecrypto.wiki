@@ -2,12 +2,12 @@ h1. Software Releases
 
 The following table contains details of current and planned releases of _libsafecrypto_:
 
-|_.Version       |_.Date      |_.Changes       |Source Package |
+|_.Version       |_.Date      |_.Changes       |
 |^.0.0.4           |^.24th Feb 2017  |1. Supports BLISS, RLWE Encryption, Ring-TESLA and Whole KEM.
-64-bit only. | |
+64-bit only. |
 |^.0.1.7           |^.13th Mar 2017  |1. Fix for 32-bit builds (x87 disabled, AES VIA support disabled). 
 2. Added missing LICENSE file.
-3. MP poly arithmetic added but excluded from source package.   | |
+3. MP poly arithmetic added but excluded from source package.   |
 |^.0.2.0         |^.TBC |1. DLP IBE, DLP Signature, "Whole is Less ..." KEM/Signature, Dilithium Signature, Kyber KEM/Encryption support.
                        2. Switch from _Semantic Versioning 2.0.0_ to _major.minor[.build[.revision]]_ 
                        3. API - change for safecrypto_create(), flags argument is now an array of 32-bit unsigned integers
@@ -26,10 +26,10 @@ The following table contains details of current and planned releases of _libsafe
                        11. Arbitrary precision floats (using GMP/MPFR or native solution), GCC IEEE754 or long double are all to be provided as options for Gaussian sampler precision.
                        12. AVX2 intrinsics added for NTT, modular reduction, etc.
                        13. Baremetal build support (library tested on STM32 ARM M4 with ChibiOS).
-                         | |
+                         |
 |^.1.0.0           |^.FUTURE  |1. New Hope, ThreeBears, BCNS, various NTRU support. 
                        2. Provide AKE support as additional C files or within library itself (currently demonstrated in a test file).
                        3. ARM optimisations.
                        4. Expose hash, XOF, CSPRNG and AES interfaces through the API.
-                            | |
+                            |
 
