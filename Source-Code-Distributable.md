@@ -6,7 +6,9 @@ A gzipped tarball is created by Autotools for distribution and placed in the roo
 
 ---
 
-**NOTE: The deliverable package is a source code package, the user must build the libraries and all associated executables. The typical process for building the libraries is as follows:**
+**NOTE: The deliverable package is a source code package, the user must build the libraries and all associated executables.**
+
+The typical process for building the libraries is as follows:
 
 	./configure [OPTIONS]
 	make
