@@ -3,6 +3,17 @@
 
 ## Signatures
 
+A comparison (operations per second) of the signature schemes implemented in libsafecrypto in terms of how fast the can generate a signature, verify that signature and create a key pair.
+[[sig_speed.jpg|alt=speed]]
+
+This graph compares the RAM/ROM usage of the signature schemes. It should be noted that the ENS and DLP schemes also require a large block of memory for storage and manipulation of the private key (not shown).
+[[sig_memory.jpg|alt=memory]]
+
+A comparison of the sizes of the signature, public key and private key is shown below.
+[[sig_size.jpg|alt=size]]
+
+To illustrate the potential of Lattice-based cryptography the following graph compares the performance of the Lattice-based signature schemes in libsafecrypto in comparison to classical schemes within OpenSSL, namely RSA, DSA and ECDSA. While ECDSA with a security strength of 256 bits can maintain comparable performance with the BLISS-B and Dilithium schemes when signing messages, none of the classical schemes compares favorably when verifying those messages. Of course, the LBC schemes also offer quantum-safe security.
+[[openssl_comparison.jpg|alt=size]]
 
 ### BLISS-B Signature Scheme
 
@@ -15,9 +26,14 @@ Performance Characteristics:
   Computation Cost
   Key Length
   Message Length
-  Pros
-  Cons
 
+#### Pros
+* Popular and well studied
+* Efficient performance
+* Relatively compact signatures
+#### Cons
+* BLISS-B has not been submitted to the NIST competition
+* Requires a Gaussian distribution (side-channel vulnerabilities)
 
 ### Dilithium/Dilithium-G
 
@@ -25,13 +41,25 @@ Performance Characteristics:
 
 There is a variant of the scheme called Dilithium-G that attempts to exploit the compression offered by Gaussian sampling, although it appears to have been largely abandoned due to its use of Gaussian distributions. Although it offers a relatively more efficient and compact signature size that could be of use in those areas in which side-channel attacks are not considered a vulnerability.
 
-__NOTE: The SAFEcrypto Dilithium-G implementation currently does not implement one of the security checks in the signature - how ti implement this functionality requires further work.__
+__NOTE: The SAFEcrypto Dilithium-G implementation currently does not implement one of the security checks in the signature - how to implement this functionality requires further work.__
 
+#### Pros
+* Dilithium has been submitted to the NIST competition
+* Scalable design
+#### Cons
+* Memory consumption is high
+* Signatures are relatively large
 
 ### Ring-TESLA
 
 Based on the [R-LWE problem](https://eprint.iacr.org/2012/230.pdf). This scheme has been revised a number of times after the discovery of security flaws related to the choice of parameter set. It has perhaps now been abandoned as it has evolved into a new scheme named [qTESLA](https://tesla.informatik.tu-darmstadt.de/de/tesla/) that was submitted to the NIST call for post-quantum cryptography (see submission archive [here](https://tesla.informatik.tu-darmstadt.de/fileadmin/user_upload/Group_TESLA/qTESLA_NIST_submission_11.30.2017.zip)).
 
+#### Pros
+* Revised and improved a number of times, leading to the qTesla scheme
+#### Cons
+* Found vulnerable and modified after a number of weaknesses were discovered
+* Requires a Gaussian distribution (side-channel vulnerabilities)
+* Relatively large ROM requirements for lookup tables
 
 ### École Normale Supérieure (ENS)
 
@@ -39,6 +67,13 @@ Based on the [R-LWE problem](https://eprint.iacr.org/2012/230.pdf). This scheme 
 
 This scheme requires significant RAM and processing power to generate signatures, however the signatures are very compact and verification is simple and fast.
 
+#### Pros
+* Verification is efficient in terms of performance and memory requirements
+* Signatures are relatively small
+#### Cons
+* Requires a Gaussian distribution (side-channel vulnerabilities)
+* Very large server side memory requirements
+* Keys and signatures are complex and time-consuming to generate
 
 ### Ducas-Lyubashevsky-Prest (DLP)
 
@@ -46,18 +81,44 @@ Essentially, the implementation of this signature scheme is identical to the ENS
 
 __NOTE: The security arguments in this paper and the ENS paper appear to be contradictory__
 
+#### Pros
+* Verification is efficient in terms of performance and memory requirements
+* Signatures are relatively small (smallest of all compared Lattice-based schemes)
+#### Cons
+* Requires a Gaussian distribution (side-channel vulnerabilities)
+* Very large server side memory requirements
+* Keys and signatures are complex and time-consuming to generate
+
 
 ## Key Encapsulation Mechanism (KEM)
 
+[[kem_comparison.jpg|alt=kems]]
+
 ### École Normale Supérieure (ENS) KEM
+
+[The Whole is Less Than the Sum of Its Parts](https://eprint.iacr.org/2016/435) KEM, referred to here as the ENS KEM, is based on the hardness of the NTRU problem. This KEM utilizes a trap-door function where a message can be retrieved from a signature only when in possession of the private key.
+
+#### Pros
+* Small private keys
+#### Cons
+* Requires a Gaussian distribution (side-channel vulnerabilities)
+* Relatively high memory usage for key generation
 
 ### Kyber
 
 The [CRYSTALS Kyber paper](https://eprint.iacr.org/2017/634.pdf) describes a CPA-secure (chosen plaintext attack) encryption algorithm, and uses that as a basis to develop a CCA-secure (chosen ciphertext attack) KEM. Its security is based on the hardness of Module-LWE ([Albrecht and Deo](https://eprint.iacr.org/2017/612.pdf)). The scheme has a matrix construction with dimensions that vary with the parameter set, making it linearly scalable with security and lends to compact implementation. However, it is relatively expensive in terms of RAM consumption as security increases towards the "paranoid" level.
 
-__NOTE: Further optimisation, particularly a parallelised XOF, is required to improve performance.__
+__NOTE: Further optimisation, particularly a parallelised XOF, is required to improve performance in the libsafecrypto implementation.__
+
+#### Pros
+* Fast Key generation
+* Relatively low message sizes
+* Submitted to the NIST competition
+#### Cons
 
 ## Encryption
+
+[[enc_comparison.jpg|alt=encryption]]
 
 ### Ring learning with errors (RLWE)
 Where/who is RLWE attributed to? Multiple versions seem to exist...
@@ -66,6 +127,11 @@ Where/who is RLWE attributed to? Multiple versions seem to exist...
 ### Kyber Encryption
 
 This is the underlying encryption algorithm used by the [Kyber KEM](#kyber) (see above).
+
+#### Pros
+* Relatively good performance that scales well as security is increased
+* Kyber has been submitted to the NIST competition
+#### Cons
 
 
 ## Identity Based Encryption (IBE)
@@ -78,3 +144,10 @@ A master key is created in a compute intensive algorithm involving multiple-prec
 
 The Encrypt/Decrypt process is reasonably lightweight, amounting to some lattice arithmetic (a few NTT/INTT, multiplication, addition) and a k-function mapping of a lattice to a byte stream (e.g. a random oracle composed of a hash/AES or a XOF).
 
+#### Pros
+* Encrypt/Decrypt performance is relatively good (reduces to XOR operations with a random oracle), i.e. client side implementation is low cost
+* A relatively new cryptographic primitive, IBE has new potential applications
+#### Cons
+* IBE not considered for the NIST competition
+* KeyGen and Extract are very expensive in terms of computation and memory consumption, i.e. server side is high cost
+* Practical use of IBE is currently limited
