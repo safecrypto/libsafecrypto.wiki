@@ -237,7 +237,7 @@ The Encrypt/Decrypt process is reasonably lightweight, amounting to some lattice
 #### Performance Characteristics
 
 | Parameter Set | Security | Master Key Length (bits) <sup>1</sup> | Public Key Length (bits) | User Key Length (bits)  | Message Length (bits) <sup>1</sup> | KeyGen (op/sec) | Extract (op/sec) | Encrypt (op/sec) <sup>2</sup> | Decrypt (op/sec) <sup>2</sup> |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 |  | 27648 | 11776 | 9216 | 14336 | 0.354 | 482 | 22699 | 57354 |
 | 1 |  | 27648 | 12288 | 9216 | 14848 | 0.345 | 485 | 22705 | 57768 |
 | 2 |  | 29696 | 13312 | 9728 | 15360 | 0.318 | 488 | 19890 | 42386 |
