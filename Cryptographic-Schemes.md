@@ -1,6 +1,8 @@
 [![N|Solid](https://www.safecrypto.eu/wp-content/uploads/2016/08/SAFEcrypto_WP_Header-340x150-300x133.png)](https://www.safecrypto.eu/)
 # SAFEcrypto WP6
 
+__[Unless otherwise stated, all figures were obtained from an Intel i7 6700 @ 3.4 GHz, Linux Mint 18.3, hyperthreading and speedstep disabled, i.e. single-threaded performance from a process running on a CPU with 4 active cores operating at 3.7 GHz with the Linux performance governor enabled.]__
+
 ## Signatures
 
 A comparison (operations per second) of the signature schemes implemented in libsafecrypto in terms of how fast the can generate a signature, verify that signature and create a key pair.
@@ -21,11 +23,18 @@ To illustrate the potential of Lattice-based cryptography the following graph co
 
 Vadim Lyubashevsky has stated that BLISS was not designed to be quantum secure - although it has been popular and is used as a post-quantum scheme, e.g. it has been integrated into strongSwan IPSec and is advertised as a post-quantum secure scheme.
 
-Performance Characteristics:
-  Memory
-  Computation Cost
-  Key Length
-  Message Length
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits) <sup>1</sup> | KeyGen (op/sec) | Sign (op/sec) <sup>2</sup> | Verify (op/sec) <sup>2</sup> |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 128 | 2048 (~1640)) | 7168 | 7888 (~6109) | 16287 | 3895 (~3803) | 46758 (~23902) |
+| 2 | 128 | 2048 (~1640) | 7168 | 7376 (~5929) | 16339 | 2863 (~2802) | 50124 (~25180) |
+| 3 | 160 | 3072 (~1984) | 7168 | 7952 (~6440) | 14714 | 3621 (~3463) | 47530 (~21158) |
+| 4 | 192 | 3072 (~2136) | 7168 | 8544 (~6919) | 14125 | 3189 (~3071) | 37466 (~18461) |
+
+_<sup>1</sup> Huffman compression coded bit size is denoted in brackets_
+
+_<sup>2</sup> Huffman compression operations/second is denoted in brackets_
 
 #### Pros
 * Popular and well studied
@@ -35,13 +44,22 @@ Performance Characteristics:
 * BLISS-B has not been submitted to the NIST competition
 * Requires a Gaussian distribution (side-channel vulnerabilities)
 
-### Dilithium/Dilithium-G
+### Dilithium
 
 [Dilithium](https://eprint.iacr.org/2017/633.pdf) is based on the Module-LWE ([Albrecht and Deo](https://eprint.iacr.org/2017/612.pdf)) and Module-SIS ([Langlois](http://perso.ens-lyon.fr/damien.stehle/downloads/MSIS.pdf)) problems. The implementation is estimated to be slightly more complex than BLISS-B and involves many of the same operations, however the rounding and mapping functions are more involved.
 
-There is a variant of the scheme called Dilithium-G that attempts to exploit the compression offered by Gaussian sampling, although it appears to have been largely abandoned due to its use of Gaussian distributions. Although it offers a relatively more efficient and compact signature size that could be of use in those areas in which side-channel attacks are not considered a vulnerability.
+There is a variant of the scheme called __Dilithium-G__ that attempts to exploit the compression offered by Gaussian sampling, although it appears to have been largely abandoned due to its use of Gaussian distributions. Although it offers a relatively more efficient and compact signature size that could be of use in those areas in which side-channel attacks are not considered a vulnerability.
 
 __NOTE: The SAFEcrypto Dilithium-G implementation currently does not implement one of the security checks in the signature - how to implement this functionality requires further work.__
+
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) | Public Key Length (bits) | Message Length (bits) | KeyGen (op/sec) | Sign (op/sec) | Verify (op/sec) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 58 | 23040 | 7168 | 11184 | 28463 | 4224 | 19440 |
+| 1 | 100 | 30976 | 9472 | 16450 | 17501 | 2215 | 12668 |
+| 2 | 138 | 38912 | 11776 | 21784 | 11442 | 1442 | 8813 |
+| 3 | 174 | 44032 | 14080 | 27064 | 8179 | 1570 | 6508 |
 
 #### Pros
 * Dilithium has been submitted to the NIST competition
@@ -53,6 +71,11 @@ __NOTE: The SAFEcrypto Dilithium-G implementation currently does not implement o
 ### Ring-TESLA
 
 Based on the [R-LWE problem](https://eprint.iacr.org/2012/230.pdf). This scheme has been revised a number of times after the discovery of security flaws related to the choice of parameter set. It has perhaps now been abandoned as it has evolved into a new scheme named [qTESLA](https://tesla.informatik.tu-darmstadt.de/de/tesla/) that was submitted to the NIST call for post-quantum cryptography (see submission archive [here](https://tesla.informatik.tu-darmstadt.de/fileadmin/user_upload/Group_TESLA/qTESLA_NIST_submission_11.30.2017.zip)).
+
+| Parameter Set | Security | Private Key Length (bits) | Public Key Length (bits) | Message Length (bits) | KeyGen (op/sec) | Sign (op/sec) | Verify (op/sec) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 80 | 12288 | 24576 | 12800 | 1065 | 5213 | 19537 |
+| 1 | 128 | 13824 | 26624 | 13824 | 4946 | 5330 | 19090 |
 
 #### Pros
 * Revised and improved a number of times, leading to the qTesla scheme
