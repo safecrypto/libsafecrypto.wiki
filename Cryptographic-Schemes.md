@@ -147,10 +147,19 @@ _<sup>2</sup> Huffman compression operations/second is denoted in brackets_
 
 [The Whole is Less Than the Sum of Its Parts](https://eprint.iacr.org/2016/435) KEM, referred to here as the ENS KEM, is based on the hardness of the NTRU problem. This KEM utilizes a trap-door function where a message can be retrieved from a signature only when in possession of the private key.
 
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Sign (op/sec) | Verify (op/sec) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 |  | 2560 | 7168 | 7680 | 7730 | 43925 | 39667 |
+| 1 |  | 2560 | 7168 | 7680 | 7751 | 22252 | 19809 |
+| 2 |  | 5120 | 14336 | 15360 | 2981 | 11101 | 8902 |
+| 3 |  | 5120 | 14336 | 15360 | 3006 | 7470 | 5742 |
+
 #### Pros
 * Small private keys
+* High performance
 #### Cons
-* Requires a Gaussian distribution (side-channel vulnerabilities)
 * Relatively high memory usage for key generation
 
 ### Kyber
@@ -158,6 +167,16 @@ _<sup>2</sup> Huffman compression operations/second is denoted in brackets_
 The [CRYSTALS Kyber paper](https://eprint.iacr.org/2017/634.pdf) describes a CPA-secure (chosen plaintext attack) encryption algorithm, and uses that as a basis to develop a CCA-secure (chosen ciphertext attack) KEM. Its security is based on the hardness of Module-LWE ([Albrecht and Deo](https://eprint.iacr.org/2017/612.pdf)). The scheme has a matrix construction with dimensions that vary with the parameter set, making it linearly scalable with security and lends to compact implementation. However, it is relatively expensive in terms of RAM consumption as security increases towards the "paranoid" level.
 
 __NOTE: Further optimisation, particularly a parallelised XOF, is required to improve performance in the libsafecrypto implementation.__
+
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Sign (op/sec) | Verify (op/sec) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 |  | 8192 | 5888 | 6912 | 37757 | 20050 | 17389 |
+| 1 |  | 12032 | 8704 | 9728 | 23448 | 8317 | 7249 |
+| 2 |  | 14848 | 11520 | 12544 | 16857 | 4724 | 4127 |
+
+__NOTE: Requires further optimisation of high-level KEM algorithm__
 
 #### Pros
 * Fast Key generation
