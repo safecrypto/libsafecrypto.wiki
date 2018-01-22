@@ -1,6 +1,10 @@
 [![N|Solid](https://www.safecrypto.eu/wp-content/uploads/2016/08/SAFEcrypto_WP_Header-340x150-300x133.png)](https://www.safecrypto.eu/)
 # SAFEcrypto WP6
 
+The SAFEcrypto project was created to both develop and evaluate a new generation of practical, robust, and physically secure post-quantum cryptographic functions. The _libsafecrypto_ software library has been developed to implement the lattice-based constructions identified in WP4 of the SAFEcrypto project. This page describes the performance of the lattice-based algorithms that have been evaluated to date.
+
+The cryptographic primitives are classified into four groups: _signatures, key encapsulation mechanisms, encryption_ and _identity-based encryption_.
+
 __[Unless otherwise stated, all figures were obtained from an Intel i7 6700 @ 3.4 GHz, Linux Mint 18.3, hyperthreading and speedstep disabled, i.e. single-threaded performance from a process running on a CPU with 4 active cores operating at 3.7 GHz with the Linux performance governor enabled.]__
 
 ## Signatures
