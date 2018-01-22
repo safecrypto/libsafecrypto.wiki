@@ -149,7 +149,7 @@ _<sup>2</sup> Huffman compression operations/second is denoted in brackets_
 
 #### Performance Characteristics
 
-| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Sign (op/sec) | Verify (op/sec) |
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Encapsulate (op/sec) | Decapsulate (op/sec) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 |  | 2560 | 7168 | 7680 | 7730 | 43925 | 39667 |
 | 1 |  | 2560 | 7168 | 7680 | 7751 | 22252 | 19809 |
@@ -170,7 +170,7 @@ __NOTE: Further optimisation, particularly a parallelised XOF, is required to im
 
 #### Performance Characteristics
 
-| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Sign (op/sec) | Verify (op/sec) |
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Encapsulate (op/sec) | Decapsulate (op/sec) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 |  | 8192 | 5888 | 6912 | 37757 | 20050 | 17389 |
 | 1 |  | 12032 | 8704 | 9728 | 23448 | 8317 | 7249 |
@@ -189,12 +189,34 @@ __NOTE: Requires further optimisation of high-level KEM algorithm__
 [[enc_comparison.jpg|alt=encryption]]
 
 ### Ring learning with errors (RLWE)
-Where/who is RLWE attributed to? Multiple versions seem to exist...
+
+This is a basic RLWE-based scheme that can be attributed to [Peikert](https://eprint.iacr.org/2014/070.pdf) and [Peikert, Lyubashevsky and Regev](https://eprint.iacr.org/2012/230.pdf). It can be used to construct a KEM.
+
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Encrypt (op/sec) | Decrypt (op/sec) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 |  | 3328 | 6656 | 6656 | 41766 | 19511 | 156823 |
+| 1 |  | 7168 | 14336 | 14336 | 20636 | 6538 | 52833 |
+
+#### Pros
+* Simple and fast
+* Kyber has been submitted to the NIST competition
+#### Cons
+* Requires a Gaussian distribution (side-channel vulnerabilities)
 
 
 ### Kyber Encryption
 
 This is the underlying encryption algorithm used by the [Kyber KEM](#kyber) (see above).
+
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) | Public Key Length (bits) | Message Length (bits)  | KeyGen (op/sec) | Encrypt (op/sec) | Decrypt (op/sec) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 |  | 2048 | 5888 | 6400 | 38104 | 33309 | 92353 |
+| 1 |  | 3072 | 8704 | 9216 | 23557 | 13476 | 39757 |
+| 2 |  | 3072 | 11520 | 12032 | 16798 | 7461 | 23241 |
 
 #### Pros
 * Relatively good performance that scales well as security is increased
@@ -211,6 +233,21 @@ This is the underlying encryption algorithm used by the [Kyber KEM](#kyber) (see
 A master key is created in a compute intensive algorithm involving multiple-precision integer arithmetic and consists of a matrix of 4N^2 words (i.e. 4MB with N=512 80-bit security and IEEE 754 32-bit float types), so KeyGen/Extract are not suitable for microcontroller devices. The master key is used to Extract user keys that are (securely) distributed for decryption purposes. To encrypt only the public identity is required, although authentication is not considered and is beyond the scope of IBE.
 
 The Encrypt/Decrypt process is reasonably lightweight, amounting to some lattice arithmetic (a few NTT/INTT, multiplication, addition) and a k-function mapping of a lattice to a byte stream (e.g. a random oracle composed of a hash/AES or a XOF).
+
+#### Performance Characteristics
+
+| Parameter Set | Security | Master Key Length (bits) <sup>1</sup> | Public Key Length (bits) | User Key Length (bits)  | Message Length (bits) <sup>1</sup> | KeyGen (op/sec) | Extract (op/sec) | Encrypt (op/sec) <sup>2</sup> | Decrypt (op/sec) <sup>2</sup> |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 |  | 27648 | 11776 | 9216 | 14336 | 0.354 | 482 | 22699 | 57354 |
+| 1 |  | 27648 | 12288 | 9216 | 14848 | 0.345 | 485 | 22705 | 57768 |
+| 2 |  | 29696 | 13312 | 9728 | 15360 | 0.318 | 488 | 19890 | 42386 |
+| 3 |  | 51200 | 23552 | 17408 | 29696 | 0.056 | 125 | 9873 | 21257 |
+| 4 |  | 51200 | 24576 | 17408 | 29696 | 0.033 | 122 | 9859 | 21162 |
+| 5 |  | 59392 | 26624 | 19456 | 31744 | 0.03 | 124 | 9881 | 21307 |
+
+_<sup>1</sup> Huffman compression coded bit size is denoted in brackets_
+
+_<sup>2</sup> Huffman compression operations/second is denoted in brackets_
 
 #### Pros
 * Encrypt/Decrypt performance is relatively good (reduces to XOR operations with a random oracle), i.e. client side implementation is low cost
