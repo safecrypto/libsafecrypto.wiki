@@ -90,6 +90,17 @@ Based on the [R-LWE problem](https://eprint.iacr.org/2012/230.pdf). This scheme 
 
 This scheme requires significant RAM and processing power to generate signatures, however the signatures are very compact and verification is simple and fast.
 
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits) <sup>1</sup> | KeyGen (op/sec) | Sign (op/sec) <sup>2</sup> | Verify (op/sec) <sup>2</sup> |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | <128 | 15360 (~14440) | 7168 | 7167 (~6143) | 0.54 | 266 (~269) | 19854 (~15744) |
+| 1 | >128 | 30720 (~26832) | 14336 | 14336 (~12286) | 0.086 | 65 (~66) | 4465 (~3831) |
+
+_<sup>1</sup> Huffman compression coded bit size is denoted in brackets_
+
+_<sup>2</sup> Huffman compression operations/second is denoted in brackets_
+
 #### Pros
 * Verification is efficient in terms of performance and memory requirements
 * Signatures are relatively small
@@ -103,6 +114,17 @@ This scheme requires significant RAM and processing power to generate signatures
 Essentially, the implementation of this signature scheme is identical to the ENS scheme but uses different parameter sets. Due to the argument in this paper that the security can be maintained with lower modulus values it generates smaller keys and signatures. This results in a scheme that offers the smallest signatures for any given security strength compared to any other Lattice-based scheme implemented in SAFEcrypto.
 
 __NOTE: The security arguments in this paper and the ENS paper appear to be contradictory__
+
+#### Performance Characteristics
+
+| Parameter Set | Security | Private Key Length (bits) <sup>1</sup> | Public Key Length (bits) | Message Length (bits) <sup>1</sup> | KeyGen (op/sec) | Sign (op/sec) <sup>2</sup> | Verify (op/sec) <sup>2</sup> |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 80 | 7680 (~7368) | 3328 | 3328 (~2816) | 3.6 | 732 (737) | 66430 (42951) |
+| 1 | 192 | 15360 (~14464) | 7168 | 7168 (~6143) | 0.17 | 268 (264) | 19712 (15573) |
+
+_<sup>1</sup> Huffman compression coded bit size is denoted in brackets_
+
+_<sup>2</sup> Huffman compression operations/second is denoted in brackets_
 
 #### Pros
 * Verification is efficient in terms of performance and memory requirements
