@@ -6,7 +6,6 @@
 
 ##### This wiki aims to describe the current status of libsafecrypto and provide an ongoing description to its current capabilities.
 * [Cryptographic Schemes](https://github.com/safecrypto/libsafecrypto/wiki/Cryptographic-Schemes)
-* [Code Review](https://github.com/safecrypto/libsafecrypto/wiki/Code-Review) - A table to review the code base, see who's looking at what and make comments.
 * [Version Numbering](https://github.com/safecrypto/libsafecrypto/wiki/Version-Numbering) - A description of the version numbering scheme being used.
 * [Software Releases](https://github.com/safecrypto/libsafecrypto/wiki/Software-Releases) - A description of changes to past, present and future versions.
 * [Build System](https://github.com/safecrypto/libsafecrypto/wiki/Build-System) - Instructions on how to use the Autotools build system.
