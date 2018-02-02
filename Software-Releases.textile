@@ -8,7 +8,7 @@ The following table contains details of current and planned releases of _libsafe
 |^.0.1.7           |^.13th Mar 2017  |1. Fix for 32-bit builds (x87 disabled, AES VIA support disabled). 
 2. Added missing LICENSE file.
 3. MP poly arithmetic added but excluded from source package.   |
-|^.0.2.0         |^.TBC |1. DLP IBE, DLP Signature, "Whole is Less ..." KEM/Signature, Dilithium Signature, Kyber KEM/Encryption support.
+|^.0.2.0         |^.27th Oct 2017 |1. DLP IBE, DLP Signature, "Whole is Less ..." KEM/Signature, Dilithium Signature, Kyber KEM/Encryption support.
                        2. Switch from _Semantic Versioning 2.0.0_ to _major.minor[.build[.revision]]_ 
                        3. API - change for safecrypto_create(), flags argument is now an array of 32-bit unsigned integers
                        rather than a single word.
@@ -26,10 +26,14 @@ The following table contains details of current and planned releases of _libsafe
                        11. Arbitrary precision floats (using GMP/MPFR or native solution), GCC IEEE754 or long double are all to be provided as options for Gaussian sampler precision.
                        12. AVX2 intrinsics added for NTT, modular reduction, etc.
                        13. Baremetal build support (library tested on STM32 ARM M4 with ChibiOS).
+                       14. APi now provides a 2-way forward AKE interface.
+                       15. An IBE interface has been added.
+                       16. Hash interface exposed.
+                       17. 32-bit fixes
+                       18. Exposed hash, XOF, CSPRNG and AES interfaces through the API.
                          |
-|^.1.0.0           |^.FUTURE  |1. New Hope, ThreeBears, BCNS, various NTRU support. 
-                       2. Provide AKE support as additional C files or within library itself (currently demonstrated in a test file).
+|^.1.0.0           |^.FUTURE  |1. NIST candidates: New Hope, ThreeBears, BCNS, various NTRU support, etc.
+                       2. Removal of research options in the code base (many PRNG's, NTT's etc.).
                        3. ARM optimisations.
-                       4. Expose hash, XOF, CSPRNG and AES interfaces through the API.
                             |
 
