@@ -2,8 +2,11 @@
 
 The principal directory structure of the repository and deliverable package are identical and are as follows:
 
-* docs - All documentation relating to the SAFEcrypto software library
 * bindings - Wrappers interfacing to a number of programming languages
+* build_tools - Scripts and executables for automated generation of source code
+* docs - All documentation relating to the SAFEcrypto software library
+* include - Public header include files
+* m4 - M4 scripts included with project
 * src - All software code relating to the library itself
   - schemes      - LBC cryptographic schemes
   - utils        - Common shared mathematical and cryptographic functions
@@ -12,10 +15,15 @@ The principal directory structure of the repository and deliverable package are 
   - functional   - Functional Tests
   - kat          - Known Answer Tests
 * Makefile.am
+* LICENSE
 * README
 * aminclude.am
-* coding_style.sh
 * configure.ac
+* pre-commit.in
+* setup_version.sh.in
+* style_info.sh
+* style_rules.sh
+* version
 
 ## Autotools
 
