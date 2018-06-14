@@ -11,3 +11,4 @@
 * [Build System](https://github.com/safecrypto/libsafecrypto/wiki/Build-System) - Instructions on how to use the Autotools build system.
 * [Integration](https://github.com/safecrypto/libsafecrypto/wiki/Integration) - Information on integration of the library with user applications.
 * [FAQ](https://github.com/safecrypto/libsafecrypto/wiki/FAQ) - Frequently Asked Questions.
+* [[sig_size.jpg|alt=size]]
