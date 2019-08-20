@@ -32,8 +32,7 @@ Ensure that the following packages are installed:
 
 When executing the configure script provide the following switches:
 
-    ./configure --host=i686-linux-gnu CFLAGS=”-O2 -m32”
-        LDFLAGS=-m32 --without-tests
+    ./configure --host=i686-linux-gnu CFLAGS="-O2 -m32" LDFLAGS=-m32 --without-tests
 
 ## 3. How do I debug the library?
 
